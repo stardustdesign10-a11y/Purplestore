@@ -538,49 +538,94 @@
     .float-cta,.btn,.planet .sphere,.step .star,.pay .orb,.twin .orb{transition:none}
   }
 
-  /* ============ TRANSIÇÃO ENTRE SEÇÕES: o céu não tem emendas ============
-     Nenhuma seção tem fundo próprio nem faixa de cor. Quem liga uma
-     seção à outra é uma nebulosa borrada que atravessa a fronteira
-     (alternando o lado) e um arco de órbita tracejado que cruza a
-     emenda atrás do planeta-nó — degradês longos, zero linha reta. */
-  main section::before{
-    content:""; position:absolute; top:-170px; left:-22%;
-    width:62%; height:340px; border-radius:50%;
-    filter:blur(52px); pointer-events:none; z-index:-1;
-    background:radial-gradient(closest-side, rgba(147,51,234,.30), rgba(88,28,135,.14) 62%, transparent 78%)}
-  main section:nth-of-type(even)::before{left:auto; right:-22%;
-    background:radial-gradient(closest-side, rgba(168,85,247,.26), rgba(109,40,217,.12) 62%, transparent 78%)}
-  main section::after{
-    content:""; position:absolute; top:-64px; left:50%;
-    width:min(820px,124%); height:200px; border-radius:50%;
-    border:1.5px dashed rgba(216,180,254,.30);
-    transform:translateX(-50%) rotate(-4deg);
-    pointer-events:none; z-index:-1;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);
-            mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
-  main section:nth-of-type(even)::after{transform:translateX(-50%) rotate(4deg)}
-  /* o rodapé nasce do mesmo céu: nebulosa e órbita cruzando a emenda,
-     sem faixa de fundo — só o brilho atrás do planeta-logo */
+  /* ============ PONTES CÓSMICAS: a transição entre seções ============
+     Entre uma seção e outra mora uma ponte viva do universo roxo:
+     a órbita se desenha, uma lua (ou estrela) viaja por ela deixando
+     rastro de poeira estelar, a nebulosa respira mudando de tom, uma
+     constelação liga seus pontos e, ao pousar, a viajante acende o
+     planeta-nó da próxima seção. Cada ponte varia de lado, fase da
+     lua e cor. Sem corte reto, sem faixa de fundo: o céu é um só e
+     a leitura acontece sempre sobre o escuro consistente. */
+  main section{padding-top:clamp(30px,4.6vw,50px)}
+  .bridge{position:relative; width:100%; height:clamp(138px,19.5vw,222px);
+    margin:10px 0 0; overflow:hidden; pointer-events:none}
+  .bridge svg{width:100%; height:100%; display:block}
+  .bridge.finale{height:clamp(196px,27vw,316px)}
+  /* nebulosa que respira — só anima com a ponte na tela */
+  .bridge .neb{transform-box:fill-box; transform-origin:center; opacity:.8}
+  .bridge.inview .neb{animation:neb-breathe 7.5s ease-in-out infinite alternate}
+  @keyframes neb-breathe{from{transform:scale(1); opacity:.66}to{transform:scale(1.15); opacity:1}}
+  /* órbita desenhando-se */
+  .bridge .orbit-line{fill:none; stroke-linecap:round; stroke-width:2.4;
+    stroke-dasharray:100; stroke-dashoffset:100;
+    transition:stroke-dashoffset 2.7s cubic-bezier(.4,0,.2,1)}
+  .bridge.lit .orbit-line{stroke-dashoffset:0}
+  .bridge .orbit-ghost{fill:none; stroke-width:1.4; stroke-dasharray:1.2 3.2;
+    opacity:0; transition:opacity 1.6s ease .9s}
+  .bridge.lit .orbit-ghost{opacity:.45}
+  /* constelação ligando os pontos */
+  .bridge .const-line{fill:none; stroke-width:1.4; stroke-linecap:round;
+    stroke-dasharray:100; stroke-dashoffset:100;
+    transition:stroke-dashoffset 1.8s ease .55s}
+  .bridge.lit .const-line{stroke-dashoffset:0}
+  .bridge .const-star{transform-box:fill-box; transform-origin:center;
+    transform:scale(0); transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+  .bridge.lit .const-star{transform:scale(1)}
+  /* poeira estelar cintilando */
+  .bridge .dust{opacity:.25}
+  .bridge.inview .dust{animation:dust-twinkle 3.4s ease-in-out infinite alternate}
+  @keyframes dust-twinkle{from{opacity:.1}to{opacity:.85}}
+  /* estrela que acende no pouso da viajante */
+  .bridge .landing{transform-box:fill-box; transform-origin:center;
+    transform:scale(0) rotate(-40deg); opacity:0;
+    transition:transform .75s cubic-bezier(.34,1.56,.64,1), opacity .45s ease}
+  .bridge.landed .landing{transform:scale(1) rotate(0); opacity:1}
+  /* lua do encerramento crescendo e fechando o ciclo */
+  .bridge .finale-moon{transform-box:fill-box; transform-origin:center;
+    transform:scale(.48); opacity:.5;
+    transition:transform 2.4s cubic-bezier(.22,.8,.32,1), opacity 2.4s ease}
+  .bridge.lit .finale-moon{transform:scale(1); opacity:1}
+  /* o título da próxima seção acende como estrela */
+  .node.ignite{animation:node-ignite 1.8s ease}
+  @keyframes node-ignite{
+    0%{transform:scale(1)}
+    35%{transform:scale(1.18);
+      box-shadow:0 0 0 13px rgba(216,180,254,.22), 0 0 88px rgba(216,180,254,.95),
+        inset -10px -12px 22px rgba(46,16,101,.65)}
+    100%{transform:scale(1)}}
+  /* brilho suave atrás de cada título, para leitura sempre no escuro */
+  .head::before{content:""; position:absolute; left:-30px; right:-30px; top:-64px;
+    height:250px; z-index:-1; pointer-events:none;
+    background:radial-gradient(closest-side, rgba(88,28,135,.34), transparent 72%)}
+  /* rodapé: o planeta-logo pousa com anel orbital */
   footer::before{
     content:""; position:absolute; top:-190px; left:50%;
     width:min(880px,130%); height:430px; border-radius:50%;
     transform:translateX(-50%);
     filter:blur(54px); pointer-events:none; z-index:-1;
     background:radial-gradient(closest-side, rgba(147,51,234,.34), rgba(88,28,135,.15) 60%, transparent 78%)}
-  footer::after{
-    content:""; position:absolute; top:-58px; left:50%;
-    width:min(760px,124%); height:190px; border-radius:50%;
-    border:1.5px dashed rgba(216,180,254,.30);
-    transform:translateX(-50%) rotate(-4deg);
-    pointer-events:none; z-index:-1;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);
-            mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+  .foot-planet-wrap{position:relative; display:inline-block; margin-bottom:16px}
+  .foot-planet-wrap .foot-planet{margin:0 auto;
+    transition:transform 1.6s cubic-bezier(.22,.8,.32,1) .55s, opacity 1.2s ease .55s}
+  .foot-planet-wrap::after{content:""; position:absolute; inset:6% -16%;
+    border:1.5px solid rgba(216,180,254,.55); border-radius:50%;
+    transform:rotate(-14deg) scaleY(.42); opacity:0;
+    transition:opacity 1.2s ease 1.1s; pointer-events:none}
+  footer.pre-land .foot-planet{transform:translateY(-36px) scale(.85); opacity:.75; transition:none}
+  footer.landed .foot-planet-wrap::after{opacity:1}
   footer p{color:var(--muted); text-shadow:0 2px 14px rgba(7,1,19,.95)}
   .gallery figcaption{color:var(--muted)}
   @media (max-width:680px){
-    main section::before{top:-120px; height:250px; width:78%}
-    main section::after{top:-46px; height:150px}
+    .bridge{height:clamp(132px,38vw,176px)}
+    .bridge.finale{height:clamp(186px,52vw,240px)}
     footer::before{top:-140px; height:330px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bridge .orbit-line,.bridge .orbit-ghost,.bridge .const-line,
+    .bridge .const-star,.bridge .landing,.bridge .finale-moon,
+    .foot-planet-wrap .foot-planet,.foot-planet-wrap::after{transition:none}
+    .bridge.inview .neb,.bridge.inview .dust{animation:none}
+    .node.ignite{animation:none}
   }
 </style>
 </head>
@@ -987,7 +1032,7 @@
 
 <footer>
   <div class="wrap">
-    <img class="foot-planet" src="assets/arte-1.jpeg.b64.txt" alt="Logo da Purple Store">
+    <span class="foot-planet-wrap"><img class="foot-planet" src="assets/arte-1.jpeg.b64.txt" alt="Logo da Purple Store"></span>
     <div class="script">Purple Store</div>
     <p>Uma loja de fãs para fãs ♡ Do mundo do K-pop, de fãs para fãs!</p>
     <p>QR 501 conjunto 17 casa 10 — Samambaia Sul, Brasília-DF<br>Segunda a sexta · atendimento online das 9h às 19h</p>
@@ -1219,6 +1264,221 @@
   }
   window.addEventListener("scroll", updateFloat, {passive: true});
   updateFloat();
+
+  /* ============ PONTES CÓSMICAS entre as seções ============
+     Cada ponte é um SVG decorativo gerado aqui: nebulosa que respira,
+     órbita que se desenha, lua/estrela viajante com rastro de poeira,
+     constelação ligando pontos e pouso que acende o próximo título.
+     Varia de ponte em ponte: lado, fase da lua e tom da nebulosa.
+     Só anima ao entrar na tela; fora dela, tudo pausa. */
+  var mainEl = document.querySelector("main");
+  var footerEl = document.querySelector("footer");
+  var palettes = [
+    ["#a855f7","#7c3aed"], ["#d946ef","#9333ea"], ["#818cf8","#6d28d9"],
+    ["#c084fc","#86198f"], ["#e879f9","#7c3aed"], ["#9333ea","#581c87"],
+    ["#a78bfa","#7c3aed"], ["#d8b4fe","#9333ea"], ["#c026d3","#6d28d9"],
+    ["#a855f7","#86198f"]
+  ];
+  /* viajantes: fase da lua (deslocamento do corte) ou estrela */
+  var travelers = [
+    {kind:"moon", phase:5}, {kind:"star"}, {kind:"moon", phase:9},
+    {kind:"moon", phase:20}, {kind:"star"}, {kind:"moon", phase:13},
+    {kind:"moon", phase:6}, {kind:"star"}, {kind:"moon", phase:10},
+    {kind:"moon", phase:16}
+  ];
+  function rng(seed){
+    return function(){
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function sparkle(cx, cy, r, fill){
+    var q = r * 0.22;
+    return "M" + cx + " " + (cy - r) + " Q" + (cx + q) + " " + (cy - q) + " " + (cx + r) + " " + cy +
+      " Q" + (cx + q) + " " + (cy + q) + " " + cx + " " + (cy + r) +
+      " Q" + (cx - q) + " " + (cy + q) + " " + (cx - r) + " " + cy +
+      " Q" + (cx - q) + " " + (cy - q) + " " + cx + " " + (cy - r) + " Z";
+  }
+  function moonGroup(id, phase, flip, r, fill){
+    var cut = (flip ? -1 : 1) * phase * (r / 16);
+    return '<mask id="moonCut' + id + '"><circle r="' + r + '" fill="#fff"/>' +
+      '<circle cx="' + cut.toFixed(1) + '" cy="' + (-r * 0.18).toFixed(1) + '" r="' + (r * 0.88).toFixed(1) + '" fill="#000"/></mask>' +
+      '<circle r="' + r + '" fill="' + fill + '" mask="url(#moonCut' + id + ')"/>';
+  }
+  function constellation(rand, baseX, hue, idSuffix){
+    var pts = [], i;
+    for (i = 0; i < 5; i++) {
+      pts.push([Math.round(baseX + i * 46 + rand() * 30), Math.round(38 + rand() * 104)]);
+    }
+    var d = "M" + pts.map(function(p){ return p[0] + " " + p[1]; }).join(" L");
+    var stars = pts.map(function(p, i){
+      var delay = (0.55 + i * 0.22).toFixed(2);
+      if (i === 2) {
+        return '<path class="const-star" style="transition-delay:' + delay + 's" d="' +
+          sparkle(p[0], p[1], 13) + '" fill="#f3e8ff"/>';
+      }
+      return '<circle class="const-star" style="transition-delay:' + delay + 's" cx="' + p[0] +
+        '" cy="' + p[1] + '" r="' + (i % 2 ? 3.4 : 4.4) + '" fill="#ede9fe"/>';
+    }).join("");
+    return '<path class="const-line" pathLength="100" d="' + d + '" stroke="' + hue + '" opacity=".75"/>' + stars;
+  }
+  function dustField(rand){
+    var out = "";
+    for (var i = 0; i < 16; i++) {
+      out += '<circle class="dust" style="animation-delay:-' + (rand() * 3.4).toFixed(2) +
+        's" cx="' + Math.round(230 + rand() * 740) + '" cy="' + Math.round(16 + rand() * 228) +
+        '" r="' + (1 + rand() * 1.3).toFixed(1) + '" fill="#e9d5ff"/>';
+    }
+    return out;
+  }
+  function buildBridge(i, finale){
+    var pal = palettes[i % palettes.length];
+    var flip = i % 2 === 1;
+    var rand = rng(1234 + i * 777);
+    var startX = flip ? 1246 : -46;
+    var depth = 148 + (i % 3) * 38;
+    var c1x = flip ? 946 : 254, c2x = flip ? 764 : 436;
+    var endX = 600, endY = finale ? 138 : 232;
+    var arc = "M" + startX + " 46 C" + c1x + " " + depth + " " + c2x + " " + (endY + 8) + " " + endX + " " + endY;
+    var ghost = "M" + startX + " 66 C" + c1x + " " + (depth + 22) + " " + c2x + " " + (endY + 26) + " " + endX + " " + (endY + 14);
+    var trav = finale ? {kind:"star"} : travelers[i % travelers.length];
+    var travInner = trav.kind === "star"
+      ? '<path d="' + sparkle(0, 0, 17) + '" fill="#f5d0fe"/>'
+      : moonGroup(i, trav.phase, flip, 16, "#ede9fe");
+    var trail = "";
+    for (var k = 0; k < 8; k++) {
+      trail += '<circle class="trail-dot" r="' + (5 - k * 0.5).toFixed(1) + '" fill="' + pal[0] + '" opacity="0"/>';
+    }
+    var finaleMoon = finale
+      ? '<g class="finale-moon"><circle cx="600" cy="138" r="104" fill="url(#haloF)"/>' +
+        '<g transform="translate(600 138)">' + moonGroup("F", 9, false, 54, "#e9d5ff") + "</g></g>" +
+        '<path class="orbit-line" pathLength="100" stroke="url(#orbF)" ' +
+        'transform="translate(600 138) rotate(-8)" ' +
+        'd="M-228 0 C-228 -37 -102 -67 0 -67 C102 -67 228 -37 228 0 C228 37 102 67 0 67 C-102 67 -228 37 -228 0 Z"/>'
+      : "";
+    var svg =
+      '<svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+      "<defs>" +
+        '<radialGradient id="neb' + i + '"><stop offset="0%" stop-color="' + pal[0] + '" stop-opacity=".5"/>' +
+          '<stop offset="55%" stop-color="' + pal[1] + '" stop-opacity=".2"/>' +
+          '<stop offset="100%" stop-color="' + pal[1] + '" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="halo' + i + '"><stop offset="0%" stop-color="' + pal[0] + '" stop-opacity=".65"/>' +
+          '<stop offset="100%" stop-color="' + pal[0] + '" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="orb' + i + '" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0%" stop-color="' + pal[0] + '" stop-opacity="0"/>' +
+          '<stop offset="45%" stop-color="' + pal[0] + '"/>' +
+          '<stop offset="100%" stop-color="#f3e8ff"/></linearGradient>' +
+        (finale
+          ? '<radialGradient id="haloF"><stop offset="0%" stop-color="#c084fc" stop-opacity=".55"/>' +
+            '<stop offset="100%" stop-color="#c084fc" stop-opacity="0"/></radialGradient>' +
+            '<linearGradient id="orbF" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#f3e8ff"/></linearGradient>'
+          : "") +
+      "</defs>" +
+      '<ellipse class="neb" cx="' + (flip ? 830 : 370) + '" cy="148" rx="340" ry="108" fill="url(#neb' + i + ')"/>' +
+      '<ellipse class="neb" cx="600" cy="' + (finale ? 150 : 238) + '" rx="400" ry="96" fill="url(#neb' + i + ')" opacity=".75"/>' +
+      dustField(rand) +
+      constellation(rand, flip ? 296 : 700, pal[0], i) +
+      (finale ? constellation(rand, 700, pal[0], "f2") : "") +
+      '<path class="orbit-ghost" d="' + ghost + '" stroke="' + pal[0] + '"/>' +
+      '<path class="orbit-line travel-path" pathLength="100" d="' + arc + '" stroke="url(#orb' + i + ')"/>' +
+      finaleMoon +
+      trail +
+      '<g class="traveler"><circle r="36" fill="url(#halo' + i + ')"/>' + travInner + "</g>" +
+      '<path class="landing" d="' + sparkle(endX, endY, finale ? 20 : 16) + '" fill="#ffffff"/>' +
+      "</svg>";
+    var div = document.createElement("div");
+    div.className = "bridge" + (finale ? " finale" : "");
+    div.setAttribute("aria-hidden", "true");
+    div.innerHTML = svg;
+    return div;
+  }
+
+  var bridges = [];
+  if (mainEl) {
+    var sections = mainEl.querySelectorAll(":scope > section");
+    sections.forEach(function(sec, i){
+      var b = buildBridge(i, false);
+      mainEl.insertBefore(b, sec);
+      bridges.push(b);
+    });
+    var finaleBridge = buildBridge(sections.length, true);
+    mainEl.appendChild(finaleBridge);
+    bridges.push(finaleBridge);
+  }
+  if (footerEl && !reduced) footerEl.classList.add("pre-land");
+
+  function placeTraveler(bridge, e){
+    var path = bridge.querySelector(".travel-path");
+    var trav = bridge.querySelector(".traveler");
+    var len = path.getTotalLength();
+    var p = path.getPointAtLength(e * len);
+    trav.setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ")");
+    bridge.querySelectorAll(".trail-dot").forEach(function(dot, i){
+      var te = Math.max(0, e - (i + 1) * 0.016);
+      var q = path.getPointAtLength(te * len);
+      dot.setAttribute("cx", q.x.toFixed(1));
+      dot.setAttribute("cy", q.y.toFixed(1));
+      dot.setAttribute("opacity", e <= 0.012 ? "0" : (0.5 * (1 - i / 8)).toFixed(2));
+    });
+  }
+  function finishBridge(bridge){
+    bridge.classList.add("landed");
+    if (bridge.classList.contains("finale")) {
+      if (footerEl) {
+        footerEl.classList.remove("pre-land");
+        footerEl.classList.add("landed");
+      }
+      return;
+    }
+    var next = bridge.nextElementSibling;
+    var node = next ? next.querySelector(".node") : null;
+    if (node && !reduced) {
+      node.classList.remove("ignite");
+      void node.offsetWidth;
+      node.classList.add("ignite");
+    }
+  }
+  function travelBridge(bridge){
+    var dur = 2700, elapsed = 0, last = null;
+    function frame(ts){
+      if (last === null) last = ts;
+      elapsed += Math.min(50, ts - last);
+      last = ts;
+      var t = Math.min(1, elapsed / dur);
+      var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      placeTraveler(bridge, e);
+      if (t < 1) requestAnimationFrame(frame);
+      else finishBridge(bridge);
+    }
+    requestAnimationFrame(frame);
+  }
+  bridges.forEach(function(b){ placeTraveler(b, 0); });
+  if ("IntersectionObserver" in window) {
+    var bridgeIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        bridgeIO.unobserve(en.target);
+        en.target.classList.add("lit");
+        if (reduced) { placeTraveler(en.target, 1); finishBridge(en.target); }
+        else travelBridge(en.target);
+      });
+    }, {threshold: 0.32});
+    var viewIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        en.target.classList.toggle("inview", en.isIntersecting && !reduced);
+      });
+    }, {threshold: 0.04});
+    bridges.forEach(function(b){ bridgeIO.observe(b); viewIO.observe(b); });
+  } else {
+    bridges.forEach(function(b){
+      b.classList.add("lit");
+      placeTraveler(b, 1);
+      finishBridge(b);
+    });
+  }
 })();
 </script>
 <script>document.querySelectorAll('img[src$=".b64.txt"]').forEach(async i=>{try{const t=await (await fetch(i.getAttribute('src'))).text();i.src='data:image/jpeg;base64,'+t.trim();}catch(e){}});</script></body>
