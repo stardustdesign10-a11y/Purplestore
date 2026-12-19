@@ -88,6 +88,30 @@ body::before{opacity:var(--tw,.6)}
 .ph.rv{transition:opacity .9s ease,scale .9s ease,translate .9s ease,box-shadow .3s}
 .ph.l.rv:not(.in){translate:-60px 0}.ph.r.rv:not(.in){translate:60px 0}
 .ph:hover{box-shadow:0 0 60px #c9a6ffaa}
+
+/* Legibilidade: texto claro, acento rosa, botões de alto contraste */
+:root{--glow:#fff;--text:#f6f1ff;--muted:#d6c8f5;--hl:#ffb3e6;--sf:#1d1048}
+body{font-weight:400;font-size:1.1rem;line-height:1.75;color:var(--text)}
+h1,h2,h3,.brand{color:#fff;text-shadow:0 2px 20px #7b3fd1aa}
+h2{font-weight:700}
+.sub{opacity:1;color:var(--muted);font-size:1.18rem}
+nav{background:#0a0418ee}
+nav ul a{opacity:1;color:var(--text);font-weight:500}nav ul a:hover{color:var(--hl)}
+.btn,.scene .btn{background:linear-gradient(135deg,#fff,#e4d2ff);color:#2a0f66;border:0;font-weight:500;box-shadow:0 4px 24px #a35cffaa}
+.btn:hover,.scene .btn:hover{background:linear-gradient(135deg,#ffd0f1,#e4d2ff);box-shadow:0 4px 34px #ff8be0aa}
+nav .btn,.scene .btn+.btn{background:#12062ccc;color:#fff;border:1.5px solid #fff;box-shadow:0 0 18px #7b3fd188}
+nav .btn:hover,.scene .btn+.btn:hover{background:#fff;color:#2a0f66}
+.card{background:linear-gradient(160deg,var(--sf),#150a35);border-color:#a479ffaa}
+.card h3,.panel h3,.panel b{color:#fff}
+.card p{color:var(--text)}
+.card i,.step b{color:var(--hl);text-shadow:0 0 18px #ff8be0aa}
+.panel{background:#1a0d40;border-color:#a479ffaa}
+.panel li::marker{color:var(--hl)}
+.moon{color:var(--hl)}
+.cta p{color:var(--text)}
+footer{opacity:1;color:var(--muted)}
+.scene .hero p{font-size:1.22rem;color:#fff;text-shadow:0 1px 3px #000c,0 2px 16px #1a0545}
+.scene .script{font-size:clamp(2.7rem,7vw,4.6rem);text-shadow:0 0 22px #6d1fb0,0 0 6px #3b0764,0 2px 14px #3b0764}
 </style></head><body><div id="bar"></div><div class="fx" aria-hidden="true"></div>
 <nav><div class="w"><a class="brand" href="#"><img src="assets/logo.png" alt="">Purple Store</a>
 <ul><li><a href="#produtos">Produtos</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#pedir">Como pedir</a></li><li><a href="#prazos">Prazos</a></li><li><a href="#local">Localização</a></li></ul>
